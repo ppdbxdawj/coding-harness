@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "./hooks/require-rebase-master.sh",
+        "matcher": "Write|StrReplace|Edit|MultiEdit|ApplyPatch",
+        "timeout": 15
+      }
+    ]
+  }
+}

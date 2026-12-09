@@ -1,0 +1,102 @@
+[
+  {
+    "query": "切回master分支，拉取下最新的master代码，然后看下 gallery文件夹下，针对 https://docs.example.com/wiki/<WIKI_TOKEN> 这个需求，代码的更改计划，以及需要和pm、其他端确认的点， 然后需要评论文档的点也和我check下",
+    "should_trigger": true
+  },
+  {
+    "query": "这是prd评审的逐字稿，你看下 更新下问题和方案，然后live goal、中触、gallery的前端都要我们来改",
+    "should_trigger": true
+  },
+  {
+    "query": "按项目开发流程走第三阶段，开始写前端技术方案",
+    "should_trigger": true
+  },
+  {
+    "query": "单独从远端master最新的切一个分支出来开发吧，根据plan",
+    "should_trigger": true
+  },
+  {
+    "query": "重新拉取下服务端 idl，看看首页倒计时 banner 字段够不够用，顺便读一下技术方案文档里服务端留的未解决评论",
+    "should_trigger": true
+  },
+  {
+    "query": "埋点的评审逐字稿在这里，这个是埋点表格，看下埋点相关的改动，把需要客户端改的补到前端技术方案里并 at 客户端开发",
+    "should_trigger": true
+  },
+  {
+    "query": "完整比对下 埋点文档最新版、Tracking Platform最新链接（需求 <PROJECT_ID> 和 QA 测试计划 8567）、最新的代码，看下是否仍有问题以及如何修复",
+    "should_trigger": true
+  },
+  {
+    "query": "部署了之后为什么 feature_main_main 没有发布包？另外看下 QA 测试用例脑图有没有遗漏，再 rebase origin master 后完整检查一遍当前分支所有功能",
+    "should_trigger": true
+  },
+  {
+    "query": "根据这分支更新的所有内容，看下怎么建设 APM Platform 监控看板和 analytics 埋点看板，帮我直接挂到对应项目看板上（注意别把原有 analytics 卡片宽高排布搞乱）",
+    "should_trigger": true
+  },
+  {
+    "query": "总结一个这个需求整体的 one pager 文档，主要是每个事情的核心介绍和链接，写完把 one page 链接更新回前端技术方案文档",
+    "should_trigger": true
+  },
+  {
+    "query": "这次需求新建页面的 APM Platform 报警也都设置下，不要上升到领导之类的，只发给我个人就行",
+    "should_trigger": true
+  },
+  {
+    "query": "MR 已经合入 master 了，现在走线上回归用原开发任务还是新建单发布单？顺便帮我确认线上发的包和测试包都对齐了，以及这些流水线能不能做正式环境 4 个 DID 的离线包测试",
+    "should_trigger": true
+  },
+  {
+    "query": "看下发布单里 main-package 流水线为啥失败/停在清理副作用，whitelist 是不是就是 DID，以及这个 Release Platform 能不能跳过 Region-B 先发 row 和 eu",
+    "should_trigger": true
+  },
+  {
+    "query": "平台报 ReleasePlatform build configuration validation failed（Error details: Retry/assets/error.png），你看下发布单流水线为啥失败，能不能直接发最新的 master",
+    "should_trigger": true
+  },
+  {
+    "query": "线上报警群刚报了 app_pkg_main 过去 15 分钟 JS Error 突增，帮我用 APM Platform 查一下报错堆栈和受影响版本做个 RCA",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我在 analytics 里查一下昨天 app_feature_main_gift_detail_show 按 gallery_gift_type 分组的 UV 和 PV 具体数值是多少",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我单独建一个 CI/CD Platform 开发任务关联 issue-tracker <DASHBOARD_ID>，环境名用 staging_fix_icon，只加 minor-package 这一个包",
+    "should_trigger": false
+  },
+  {
+    "query": "tracking-cli 怎么安装和登录认证？我看下实时扫码调试的命令行参数列表",
+    "should_trigger": false
+  },
+  {
+    "query": "把当前分支这 3 个文件的修改用 bugbot review 一下看看有没有潜在空指针",
+    "should_trigger": false
+  },
+  {
+    "query": "packages/app/main-package/src/pages/index/index.tsx 第 412 行有个文案拼写 typo，帮我改一下跑个 lint",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我把这周做的三个零散性能优化整理成一段 200 字以内的双周报发给 leader",
+    "should_trigger": false
+  },
+  {
+    "query": "main-package 这个包打出来的 template.js 体积有点大，把所有 locale 语言包按需拆分成异步 chunk",
+    "should_trigger": false
+  },
+  {
+    "query": "给这个协作文档电子表格 https://docs.example.com/sheets/<SHEET_TOKEN> 新增一列公式算环比增长率",
+    "should_trigger": false
+  },
+  {
+    "query": "跑一下 scripts/large-screen/check.cjs --all packages/app/main-package 看看有没有大屏折叠屏违规样式",
+    "should_trigger": false
+  },
+  {
+    "query": "报警 ID <DEV_TASK_ID_2> 刚在群里报了 JSB 错误抖动，帮我先把这条报警在 APM Platform 上 ack 屏蔽 30 分钟",
+    "should_trigger": false
+  }
+]
