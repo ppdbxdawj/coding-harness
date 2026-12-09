@@ -30,7 +30,7 @@ description: |
   model / asking a meta-judgment question / starting iteration round 2+ is enough.
 license: MIT
 metadata:
-  author: ppdbxdawj
+  author: 疆疆
   version: "0.1.0"
   tags:
     - review
@@ -218,5 +218,5 @@ to 2026-05-28). The user repeatedly used "GPT-5.5 said / Claude 4.7 said / 都�
 patterns to force the agent into adversarial review. The resulting pattern was effective
 enough to warrant capture as a reusable skill.
 
-See also: complementary entries added to `coding-rules/SKILL.md` §1 (independent-dissent
+See also: complementary entries added to `jiangjiang-coding/SKILL.md` §1 (independent-dissent
 communication preference) and §2 (version-snapshot working preference).

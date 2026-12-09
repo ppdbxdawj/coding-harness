@@ -1,6 +1,6 @@
 {
   "skill_name": "self-adversarial-review",
-  "notes": "Test prompts cover the 5 trigger types in SKILL.md description. Realistic user phrasing in Chinese (matching 开发者's actual chat style). Assertions are qualitative — this skill produces opinionated review output, not deterministic transforms, so human review is the primary signal.",
+  "notes": "Test prompts cover the 5 trigger types in SKILL.md description. Realistic user phrasing in Chinese (matching 疆疆's actual chat style). Assertions are qualitative — this skill produces opinionated review output, not deterministic transforms, so human review is the primary signal.",
   "evals": [
     {
       "id": 1,

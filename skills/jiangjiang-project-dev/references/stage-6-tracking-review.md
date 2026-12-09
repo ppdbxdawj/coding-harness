@@ -1,9 +1,9 @@
 # Stage 6: 埋点评审对齐、全量落地与 Tracking Platform 三方验收对账 | Tracking Review, Implementation & Tracking Platform Three-Way Audit
 
-`[开发者 added 2026-11-09, updated 2026-11-30]`
+`[疆疆 added 2026-11-09, updated 2026-11-30]`
 
-当开发者给出埋点评审会逐字稿、协作文档埋点文档链接（如 `sheets/...?sheet=pg4jYt`）或 Tracking Platform 需求/测试计划链接（如 `Tracking Platform/demand/detail`、`Tracking Platform/debugger/plan`），要求查看埋点改动方案、补充客户端埋点协作项、全量落地埋点代码，或全量比对「协作文档埋点表最新版 × Tracking Platform 最新规则 × 最新代码」时，严格按本文件执行。  
-Follow this file strictly when 开发者 provides the event tracking review transcript, Doc Platform tracking spreadsheet, or Tracking Platform demand/plan links to align, implement, or run a three-way tracking audit across Doc Platform, Tracking Platform, and code.
+当疆疆给出埋点评审会逐字稿、协作文档埋点文档链接（如 `sheets/...?sheet=pg4jYt`）或 Tracking Platform 需求/测试计划链接（如 `Tracking Platform/demand/detail`、`Tracking Platform/debugger/plan`），要求查看埋点改动方案、补充客户端埋点协作项、全量落地埋点代码，或全量比对「协作文档埋点表最新版 × Tracking Platform 最新规则 × 最新代码」时，严格按本文件执行。  
+Follow this file strictly when 疆疆 provides the event tracking review transcript, Doc Platform tracking spreadsheet, or Tracking Platform demand/plan links to align, implement, or run a three-way tracking audit across Doc Platform, Tracking Platform, and code.
 
 ---
 
@@ -35,7 +35,7 @@ Follow this file strictly when 开发者 provides the event tracking review tran
 
 ## 3. 送礼新渠道 `gift_enter_from` 三方闭环检查 | `gift_enter_from` Tri-Party Loop
 
-当埋点表为新场景定义了新的 `gift_enter_from` 值（例如主业务页众筹 Pin 卡送礼定为 `'feature_main_pin_card'`，以区分于 Feature Goal Pin 卡的 `'feature_goal_pin_card'`）时，必须同时检查三方闭环：
+当埋点表为新场景定义了新的 `gift_enter_from` 值（例如展馆众筹 Pin 卡送礼定为 `'feature_main_pin_card'`，以区分于 Gallery Goal Pin 卡的 `'feature_goal_pin_card'`）时，必须同时检查三方闭环：
 1. **前端（FE）**：在对应送礼调用点将 `eventData.giftEnterSource` / `giftEnterMethod` / `giftEnterPage` 及 `eventData.extra.gift_enter_from` 设为该新枚举值；
 2. **服务端（Server）**：若服务端有「有效送礼计值渠道白名单」，必须提醒服务端将该新枚举值加入白名单，否则会出现「埋点报对了但服务端不累计业务进度」的严重断层；
 3. **数仓（DW / DS）**：提醒 DS/数仓将该新枚举值纳入对应业务营收统计表。
@@ -44,18 +44,18 @@ Follow this file strictly when 开发者 provides the event tracking review tran
 
 ## 4. 前端埋点代码落地、全量复查与表格单元格评论 | FE Tracking Implementation, Full Audit & Sheet Cell Comments
 
-`[updated 2026-11-10]`
+`[疆疆 updated 2026-11-10]`
 
 1. **注意点位生命周期与去重**：
    - 页面级/组件级 `show` 埋点注意防止重复曝光；
    - **同一按钮切换状态时加状态守卫防误报**：例如详情页主播侧按钮在 `Pin to LIVE` 与 `Unpin` 之间切换时，`app_feature_main_gift_pin_button` 的 `show` 与 `click` 必须加 `!pinState.isPinned` 判断，仅在按钮为 `Pin to LIVE` 时上报，切勿在点击 `Unpin` 时误报为 `Pin` 点击；
    - 弹窗 `leave` 埋点的 `duration` 注意核对单位（表格要求单位是**秒**还是**毫秒**）；
-   - 从外部 Deep-link（如 `gift_panel_beacon_bubble` / `gift_tray`）直接打开详情半屏时，首次打开报外部来源，若用户在同会话内关掉详情半屏回到主业务页主页再点开其他礼物，来源应切回 `'main_page'`。
+   - 从外部 Deep-link（如 `gift_panel_beacon_bubble` / `gift_tray`）直接打开详情半屏时，首次打开报外部来源，若用户在同会话内关掉详情半屏回到展馆主页再点开其他礼物，来源应切回 `'main_page'`。
 2. **全量地毯式埋点复查（Event-by-Event Audit）**：
-   - 当开发者要求「埋点整体检查下是否有遗漏」时，重新拉取埋点表最新 revision 与表格上的全部评论（`doc-cli drive file.comments list --params '{"file_token":"<sheet_token>","file_type":"sheet"}'`），逐事件、逐字段核对：
+   - 当疆疆要求「埋点整体检查下是否有遗漏」时，重新拉取埋点表最新 revision 与表格上的全部评论（`doc-cli drive file.comments list --params '{"file_token":"<sheet_token>","file_type":"sheet"}'`），逐事件、逐字段核对：
      1. 每个必传参数在对应触发时机下是否真能从当前上下文或 IM 消息中拿到？
      2. 若单条增量 IM 消息可能省略公共字段（如 Pin IM 省略 `class_type`），是否已回退读取 Store 缓存（如 `IndicatorStore.getState().classType`）兜底？
-     3. 当同一埋点事件被多个入口共用（如 `app_feature_main_gift_pin_card` 同时覆盖 `entrance = 'feature_goal'` 与 `'feature_main_detail'`）时，各入口下无法获取的跨端字段（如 Goal IM 无主业务页段位 `class_type`）是否已向 DS 和服务端透明说明？
+     3. 当同一埋点事件被多个入口共用（如 `app_feature_main_gift_pin_card` 同时覆盖 `entrance = 'feature_goal'` 与 `'feature_main_detail'`）时，各入口下无法获取的跨端字段（如 Goal IM 无展馆段位 `class_type`）是否已向 DS 和服务端透明说明？
 3. **把需要提醒 DS / 服务端的事项直接评论到埋点表格对应单元格**：
    - 使用 `doc-cli drive +add-comment --as user --doc "<sheet_url>" --block-id "<sheetId>!<Col><Row>"` 在具体参数所在单元格（如 `pg4jYt!K81`、`pg4jYt!Q103`）添加局部评论并 `@` 对应负责人；
    - **CLI 参数避坑**：`--content` 数组里的每个 `{"type":"text","text":"..."}` 元素严禁只传纯空格字符串（如 `" "`），否则会被 `doc-cli` 校验器以 `requires non-empty text` 拒绝；连续 `@` 多人时直接相邻放置 `mention_user` 元素即可。
@@ -69,9 +69,9 @@ Follow this file strictly when 开发者 provides the event tracking review tran
 
 ## 5. 协作文档埋点表 × Tracking Platform 线上规则 × 最新代码三方全量对账 | Three-Way Tracking Audit (Doc Platform × Tracking Platform × Code)
 
-`[added 2026-11-30]`
+`[疆疆 added 2026-11-30]`
 
-当 DS 将协作文档埋点表导入 Tracking Platform 并生成 RD 自测计划与 QA 测试计划后，开发者要求「完整比对埋点文档最新版、Tracking Platform 最新链接、最新代码」或排查 Tracking Platform 测试计划报错时，按以下 SOP 执行端到端三方对账：
+当 DS 将协作文档埋点表导入 Tracking Platform 并生成 RD 自测计划与 QA 测试计划后，疆疆要求「完整比对埋点文档最新版、Tracking Platform 最新链接、最新代码」或排查 Tracking Platform 测试计划报错时，按以下 SOP 执行端到端三方对账：
 
 ### 5.1 实时拉齐三方最新真值（严禁复用过期缓存）
 
@@ -84,7 +84,7 @@ Follow this file strictly when 开发者 provides the event tracking review tran
      - **需求单（Demand）最新规则（`new_rule`）**：核对参数类型、枚举集合与 `is_required`（`1/0`）是否与协作文档最新 `revision` 一致；
      - **RD 自测计划 & QA 测试计划（Plan / Suite）**：拉取绑定的用例集（`Suite`）全量展开用例、每条子用例的 `filter_condition_str`、与需求最新规则的 `diff`（`old_rule` vs `new_rule`），以及已有的真机校验记录（`verify_records`）。
 3. **代码侧最新分支实现与主干基线对比**：
-   - 逐事件追踪所有涉及包的实际调用点，并用 `git diff origin/master...HEAD` 区分某处行为是**本分支新增边界遗漏**还是 **`origin/master` 存量历史逻辑**（见 `coding-rules`「区分 new 错与 pre-existing 错」及「严禁侵入非本功能 `else` 分支」）。
+   - 逐事件追踪所有涉及包的实际调用点，并用 `git diff origin/master...HEAD` 区分某处行为是**本分支新增边界遗漏**还是 **`origin/master` 存量历史逻辑**（见 `jiangjiang-coding`「区分 new 错与 pre-existing 错」及「严禁侵入非本功能 `else` 分支」）。
 
 ### 5.2 Tracking Platform 平台规则三大高频必挂陷阱（排查平台误报，避免前端盲改背锅）
 
@@ -92,12 +92,12 @@ Tracking Platform 会根据埋点表参数枚举自动笛卡尔展开生成上�
 
 1. **【陷阱 B1】条件上报参数在协作文档 `O` 列（`是否必传`）误填 `TRUE`**：
    - **成因与后果**：`param描述` 明确写了“仅在 `is_team_up = 1` 时上报”或“当 `action_type = leave` 时上报”，但协作文档 `O` 列仍标为 `TRUE`。Tracking Platform 导入后将该参数全局设为 `req=1`，当自动展开出反向枚举子用例（如 `is_team_up == 0`、`action_type == popup_show / button_click`）时，前端按约不传该字段，Tracking Platform 直接判缺参 FAIL。
-   - **处置**：定位协作文档具体行号（如 `Row 26`、`Row 39-40`），输出可直接转发 DS/QA 的精简同步文案，请 DS 将对应单元格 `是否必传` 改为 `FALSE` 并同步 Tracking Platform（或针对同文件已有先例的场景与开发者确认是否前端双保险补传 `0`）。
+   - **处置**：定位协作文档具体行号（如 `Row 26`、`Row 39-40`），输出可直接转发 DS/QA 的精简同步文案，请 DS 将对应单元格 `是否必传` 改为 `FALSE` 并同步 Tracking Platform（或针对同文件已有先例的场景与疆疆确认是否前端双保险补传 `0`）。
 2. **【陷阱 B2】QA 测试计划用例集（`Suite`）未同步需求最新 `new_rule`（`req=0` 滞后）**：
-   - **成因与后果**：DS 后续在协作文档与 Tracking Platform 需求中把 `room_id`（从个人主页/开播前预览页进入时无 `room_id`）或某条件字段如 `feature_goal_update_type`（结束 Goal `action_type=end` 时不报）改成了 `FALSE`（`req=0`），但早期生成的 QA `Suite` 仍停留在旧快照 `req=1`，导致非主场景入口或结束态必挂。
+   - **成因与后果**：DS 后续在协作文档与 Tracking Platform 需求中把 `room_id`（从个人主页/开播前预览页进入时无 `room_id`）或某条件字段如 `feature_goal_update_type`（结束 Goal `action_type=end` 时不报）改成了 `FALSE`（`req=0`），但早期生成的 QA `Suite` 仍停留在旧快照 `req=1`，导致非直播间入口或结束态必挂。
    - **处置**：通过 `Suite` 与需求的 `diff`（对比 `old_rule.is_required` vs `new_rule.is_required`）精准列出未同步的事件与字段，提醒 QA 在用例集一键同步（Accept `new_rule`）。
 3. **【陷阱 B3】多业务共用事件的 QA 用例 `filter_condition` 漏加业务类型限定**：
-   - **成因与后果**：当同一公共埋点（如 `app_feature_goal_page_button_show`、`app_feature_goal_page_click`）被同主场景多个子业务共用（例如普通礼物目标 `goal_type="gift"` 与主业务页目标 `goal_type="gallery"` 都有 `button_type="send"`），若 QA 用例过滤条件只写 `button_type = send` 而漏写 `AND goal_type = gallery`，但断言规则要求 `goal_type == "gallery"`，同房间触发其他子业务的 `send` 就会被该用例误捕获并判 FAIL。
+   - **成因与后果**：当同一公共埋点（如 `app_feature_goal_page_button_show`、`app_feature_goal_page_click`）被同直播间多个子业务共用（例如普通礼物目标 `goal_type="gift"` 与展馆目标 `goal_type="gallery"` 都有 `button_type="send"`），若 QA 用例过滤条件只写 `button_type = send` 而漏写 `AND goal_type = gallery`，但断言规则要求 `goal_type == "gallery"`，同房间触发其他子业务的 `send` 就会被该用例误捕获并判 FAIL。
    - **处置**：逐条检查公共事件子用例的 `filter_condition_str`，列出需补齐 `AND <biz_type_key> = <biz_value>` 的精确用例 ID（`test_case_id`）。
 
 ### 5.3 前端埋点代码三类高频边界自检清单
@@ -123,4 +123,4 @@ Tracking Platform 会根据埋点表参数枚举自动笛卡尔展开生成上�
 1. **三方基线快照**：协作文档文档最新 `revision` + Tracking Platform 需求与 RD/QA 测试计划状态 + 代码分支 `HEAD` commit；
 2. **全量事件三方对齐矩阵表**：逐事件列出协作文档行号、上报端（`FE` / `Client`）、协作文档 ↔ Tracking Platform 一致性、代码对齐状态与剩余问题编号；
 3. **代码侧问题清单（`C1, C2...`）与平台规则缺陷清单（`B1, B2...` + 可直接复制给 DS/QA 的精简同步文案）**：代码问题明确标注「本分支边界」还是「`origin/master` 存量行为在 QA 用例下的触发风险」，并附精确源码行号与零侵入修复方案；
-4. **调用 `AskQuestion`** 请开发者拍板需要执行的代码修复范围。
+4. **调用 `AskQuestion`** 请疆疆拍板需要执行的代码修复范围。

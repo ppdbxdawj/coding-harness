@@ -4,7 +4,7 @@ Read this when writing an AI coding plan, implementation plan, technical方案, 
 
 写 AI coding plan / implementation plan / 技术方案 / Plan Mode 输出 / 给 agent 执行代码修改的计划文档时读这个。
 
-`[开发者 added 2026-06-22 (cross-project)]`
+`[疆疆 added 2026-06-22 (cross-project)]`
 
 > 文档风格（标题不编号、少空行、反 AI 风）见 [`communication-and-docs.md`](communication-and-docs.md)。本文件只管 **plan 的结构、内容和验收闭环**。
 
@@ -26,7 +26,7 @@ The best AI coding plan is not a long design essay. It is a loop: **Explore → 
   Evidence beats assertion: tests, builds, screenshots, API samples, or logs.
 - **重要任务用 fresh review**：plan 复杂或影响大时，实现后用 subagent / code-review 从新上下文复审 diff against plan。  
   For important work, use a fresh-context reviewer to check the diff against the plan.
-- **大型 plan 交付前必须审 plan 本身**：大型 / 高风险 / 跨模块 plan 在交给开发者前，必须先调用 `ce-doc-review mode:headless <plan-path>` 或等价 fresh reviewer，对 plan 的一致性、可行性、scope、风险和验收方式做审查；根据 findings 修订后再交付。  
+- **大型 plan 交付前必须审 plan 本身**：大型 / 高风险 / 跨模块 plan 在交给疆疆前，必须先调用 `ce-doc-review mode:headless <plan-path>` 或等价 fresh reviewer，对 plan 的一致性、可行性、scope、风险和验收方式做审查；根据 findings 修订后再交付。  
   For large / high-risk / cross-module plans, review the plan document itself before handing it over, using `ce-doc-review mode:headless <plan-path>` or an equivalent fresh reviewer, then revise before delivery.
 
 ## 何时写 plan，何时跳过 | When to plan vs skip
@@ -56,9 +56,9 @@ The best AI coding plan is not a long design essay. It is a loop: **Explore → 
    Ask only decisions that change the plan; choose sensible defaults otherwise.
 3. **输出可审阅计划**：包含目标、非目标、涉及文件、步骤、验证、风险。  
    Produce a reviewable plan with goal, non-goals, files, steps, verification, risks.
-4. **大型 plan 先跑 plan review**：新能力 / 多分支 / 高风险 / 跨模块计划交付前，先用 `ce-doc-review mode:headless <plan-path>` 或等价 fresh reviewer 审 plan 文档本身，并把需要改的点补进 plan。`[added 2026-06-22]`  
+4. **大型 plan 先跑 plan review**：新能力 / 多分支 / 高风险 / 跨模块计划交付前，先用 `ce-doc-review mode:headless <plan-path>` 或等价 fresh reviewer 审 plan 文档本身，并把需要改的点补进 plan。`[疆疆 added 2026-06-22]`  
    Review large/high-risk/cross-module plan documents before delivery and fold required fixes back into the plan.
-5. **等开发者通过**：新能力 / 多分支 / 高风险计划，等 `[通过]` / `确认` 再切到实现。  
+5. **等疆疆通过**：新能力 / 多分支 / 高风险计划，等 `[通过]` / `确认` 再切到实现。  
    For new/high-risk work, wait for approval before implementation.
 
 ## 标准模板 | Standard template
@@ -175,7 +175,7 @@ The best AI coding plan is not a long design essay. It is a loop: **Explore → 
 ```txt
 调用 ce-doc-review mode:headless <plan-path> 审查这份 plan。
 重点看一致性、可行性、scope 是否越界、风险是否遗漏、验收方式是否可执行。
-把必须修的问题补回 plan，再交付给开发者。
+把必须修的问题补回 plan，再交付给疆疆。
 ```
 
 ## 验证与复审提示词 | Verification and review prompt pattern
@@ -207,7 +207,7 @@ The best AI coding plan is not a long design essay. It is a loop: **Explore → 
 - 是否有 non-goals 防止越界？
 - 是否有可运行验证，而不是「人工看看」？
 - 是否把长篇 research 从 plan 里拆出去，只在 plan 里链接？
-- 是否符合开发者文档风格：标题不编号、不过度空泛、不堆 buzzword？
+- 是否符合疆疆文档风格：标题不编号、不过度空泛、不堆 buzzword？
 
 ## Eval prompts | 触发测试
 

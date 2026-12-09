@@ -34,8 +34,8 @@ coding-harness/
 ├── orchestration/                       # [L4 Agent Orchestration] 1 Primary + 2 Specialized Subagents
 │   └── fresh-reviewer-playbook.md       #   Zero-context Fresh Reviewer prompt & Parallel Explorer rules
 ├── skills/                              # [L3 Skills & Tools + Evolution] 10 modular Agent Skills
-│   ├── coding-rules/                    #   Core habits, L0 tiering, Stop-Points & 4-D evolution router
-│   ├── project-dev-workflow/            #   9-stage isolated R&D workflow (PRD -> Plan -> Code -> Release)
+│   ├── jiangjiang-coding/               #   Core habits, L0 tiering, Stop-Points & 4-D evolution router
+│   ├── jiangjiang-project-dev/          #   9-stage isolated R&D workflow (PRD -> Plan -> Code -> Release)
 │   ├── ce-doc-review/                   #   Multi-persona parallel adversarial review for plans & PRDs
 │   ├── self-adversarial-review/         #   Multi-dimension self-adversarial review protocol
 │   ├── neat-freak/                      #   End-of-session docs & 4-D root-cause cleanup

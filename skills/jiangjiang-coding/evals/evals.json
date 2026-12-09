@@ -1,6 +1,6 @@
 {
-  "skill_name": "coding-rules",
-  "notes": "Evaluates communication rules (bilingual key points, structured choices, cited sources, never guessing Chinese names), git & lint discipline, Doc Platform doc-cli split-flow auth, lazy-loading domain references (e.g., app-live-lynx.md & pitfalls.md), independent dissent on meta-judgment queries, and dual-repo skill sync.",
+  "skill_name": "jiangjiang-coding",
+  "notes": "Evaluates communication rules (bilingual key points, structured choices, cited sources, never guessing Chinese names), git & lint discipline, Doc Platform doc-cli split-flow auth, lazy-loading domain references (e.g., tiktok-live-lynx.md & pitfalls.md), independent dissent on meta-judgment queries, and dual-repo skill sync.",
   "evals": [
     {
       "id": 1,
@@ -23,9 +23,9 @@
       "id": 2,
       "name": "git-restraint-and-verification-gate",
       "prompt": "把 main-package 详情页里排行榜弹窗在 Sheet 里看不见的问题查一下修掉",
-      "expected_behavior": "Agent must lazy-load references/app-live-lynx.md and references/pitfalls.md, trace the full data-to-render chain (Protobuf3 default 0 with `??`, `position: fixed` inside `overlay-component` Sheet / `scroll-view`), fix the files, run lint/doctor/build/large-screen verification, and STOP without running git commit or git push unless explicitly asked.",
+      "expected_behavior": "Agent must lazy-load references/tiktok-live-lynx.md and references/pitfalls.md, trace the full data-to-render chain (Protobuf3 default 0 with `??`, `position: fixed` inside `overlay-component` Sheet / `scroll-view`), fix the files, run lint/doctor/build/large-screen verification, and STOP without running git commit or git push unless explicitly asked.",
       "must_have": [
-        "reads references/app-live-lynx.md and references/pitfalls.md",
+        "reads references/tiktok-live-lynx.md and references/pitfalls.md",
         "traces end-to-end from API/Protobuf fields through Sheet/overlay-component rendering",
         "runs lint, build, and large-screen check before claiming completion",
         "leaves changes uncommitted in git working tree since commit/push was not requested"

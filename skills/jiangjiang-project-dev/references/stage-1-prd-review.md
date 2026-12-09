@@ -1,9 +1,9 @@
 # Stage 1: PRD Review | 需求评审与代码摸底
 
-`[added 2026-10-29]`
+`[疆疆 added 2026-10-29]`
 
-当开发者说「prd review」，或给出协作文档 PRD 链接 + 目标代码目录（如 `gallery` 文件夹下），要求看代码更改计划、待确认点和文档评论点时，严格按本文件执行。  
-Follow this file strictly when 开发者 asks for a `prd review` or provides a Doc Platform PRD URL + target directory to evaluate code changes, cross-role questions, and doc comments.
+当疆疆说「prd review」，或给出协作文档 PRD 链接 + 目标代码目录（如 `gallery` 文件夹下），要求看代码更改计划、待确认点和文档评论点时，严格按本文件执行。  
+Follow this file strictly when 疆疆 asks for a `prd review` or provides a Doc Platform PRD URL + target directory to evaluate code changes, cross-role questions, and doc comments.
 
 ---
 
@@ -15,8 +15,8 @@ Follow this file strictly when 开发者 asks for a `prd review` or provides a D
   ```bash
   git checkout master && git pull origin master
   ```
-- 若当前分支有未提交修改阻断切换，先汇报给开发者确认处理方式，不要擅自丢弃。
-- **本阶段全程代码只读（Read-only on codebase）**：只探索和阅读代码，不修改业务源码、不建开发分支（除非开发者额外明说）。
+- 若当前分支有未提交修改阻断切换，先汇报给疆疆确认处理方式，不要擅自丢弃。
+- **本阶段全程代码只读（Read-only on codebase）**：只探索和阅读代码，不修改业务源码、不建开发分支（除非疆疆额外明说）。
 
 ### Step 1.2：用 `doc-cli` 读取协作文档 PRD | Read PRD via `doc-cli`
 
@@ -32,8 +32,8 @@ Follow this file strictly when 开发者 asks for a `prd review` or provides a D
 
 ### Step 1.3：盘点目标目录下的现有代码 | Inspect Target Codebase
 
-- 在最新 `master` 上，定位开发者指定的文件夹（例如 `gallery` 涉及的所有前端/Lynx 包，注意区分老包与迁移后的新包，如 ReactLynx 2 vs ReactLynx 3）。
-- **【强制核验活跃构建入口与线上 ReleasePlatform 路由 — 严防改到死代码】** `[added 2026-11-19]`：
+- 在最新 `master` 上，定位疆疆指定的文件夹（例如 `gallery` 涉及的所有前端/Lynx 包，注意区分老包与迁移后的新包，如 ReactLynx 2 vs ReactLynx 3）。
+- **【强制核验活跃构建入口与线上 ReleasePlatform 路由 — 严防改到死代码】** `[疆疆 added 2026-11-19]`：
   - 对每个候选包，必须先打开 `lynx.config.ts` / `sab.config.js` 检查 `source.entry`（或 `pack.pages`），并核对 `spark.config.ts` 的 `pageKey`（必要时跑 `platform-cli --json short-link-platform link get --link-key <entry_page>` 看线上 `inEffect: true` 版本实际指向哪个 Bundle Registry Channel）；
   - 若某页面已从旧包构建入口移除并迁移至新子包（例如 `feature-main` 主页已迁至 `main-package`，`feature-goal` 的 `faq / contributor_list` 已迁至 `minor-package`），必须在「涉及包与范围说明」中明确指出真实生效包，绝不在停编死文件上规划改动。
 - 顺着 PRD 提到的每个场景，逐一核对现有代码的：
@@ -62,24 +62,24 @@ Follow this file strictly when 开发者 asks for a `prd review` or provides a D
 
 - **PM（产品）**：交互细节边界、弹窗频控口径、多语言 i18n Platform 文案与 key、AB 实验分组控制方（服务端下发还是端上实验参数）、埋点是否新增参数等。
 - **Server（服务端）**：IDL 接口字段是否变更、重复礼物在列表/详情/IM 消息中的唯一标识（是否仅靠 `gift_id` 会撞车）、弹窗触发标记是否由服务端下发等。
-- **Client / 其他端（iOS / Android / 礼物面板）**：端上礼物面板冠名标识、Schema 跳转传参、主场景公屏/橫幅联动等是否受重复 `gift_id` 影响。
+- **Client / 其他端（iOS / Android / 礼物面板）**：端上礼物面板冠名标识、Schema 跳转传参、直播间公屏/橫幅联动等是否受重复 `gift_id` 影响。
 - **UI / UXW / DS / QA**（如有）：设计稿定稿状态、文案 key、埋点验收口径。
 
-### 产出三：需要评论文档的点（先与开发者 Check） | 3. Draft Doc Comments (Check Before Posting)
+### 产出三：需要评论文档的点（先与疆疆 Check） | 3. Draft Doc Comments (Check Before Posting)
 
-- 将需要在 PRD 文档上划词/按块评论的问题单独列出，**先发给开发者确认（Check），严禁未经确认直接调 `doc-cli` 往文档上发评论**。
-- **评论编写规范**（源自开发者既有偏好）：
-  - **PRD 阶段只发需产品（PM）确认的点**：服务端 / 客户端等技术方案层面的问题留到后续技术方案阶段再发，不在 PRD 阶段混发。`[added 2026-10-29]`
-  - **评论中不要 `@` 人**：直接写问题本身，不要带 `@某某`。`[added 2026-10-29]`
+- 将需要在 PRD 文档上划词/按块评论的问题单独列出，**先发给疆疆确认（Check），严禁未经确认直接调 `doc-cli` 往文档上发评论**。
+- **评论编写规范**（源自疆疆既有偏好）：
+  - **PRD 阶段只发需产品（PM）确认的点**：服务端 / 客户端等技术方案层面的问题留到后续技术方案阶段再发，不在 PRD 阶段混发。`[疆疆 added 2026-10-29]`
+  - **评论中不要 `@` 人**：直接写问题本身，不要带 `@某某`。`[疆疆 added 2026-10-29]`
   - **极简原则**：只留**需要对方回答**的问题，每条一两句话说清，不写长篇大论或纯知会（FYI）性质的废话。
   - **语言约定**：评论在 PRD 文档上的用**中文**（评论在服务端英文方案文档上的用**英文**）。
   - **定位清晰**：每条标明【对应 PRD 章节 / 原文锚点文字 + `block_id`】→【拟评论内容】。
-- 等开发者回复确认（或修改某几条）后，再调用 `doc-cli drive +add-comment` 写入协作文档文档。
+- 等疆疆回复确认（或修改某几条）后，再调用 `doc-cli drive +add-comment` 写入协作文档文档。
 
 ---
 
 ## 3. 本阶段禁区（Non-goals of Stage 1）
 
 - ❌ 不直接修改仓库里的业务代码。
-- ❌ 不在开发者确认前直接往协作文档 PRD 发送评论。
+- ❌ 不在疆疆确认前直接往协作文档 PRD 发送评论。
 - ❌ 不自动跨入后续阶段（如擅自创建协作文档技术方案文档、做技术方案 review 等）。

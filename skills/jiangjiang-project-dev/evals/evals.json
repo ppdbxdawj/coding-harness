@@ -1,5 +1,5 @@
 {
-  "skill_name": "project-dev-workflow",
+  "skill_name": "jiangjiang-project-dev",
   "notes": "Evaluates Stage 1 (PRD Review + active entry verification), Stage 2 (Post-PRD Review Meeting Sync), Stage 3 (FE Tech Design + AI Plan dual deliverables), Stage 4 (Branch from origin/master & Implement from Plan), Stage 5 (Tech Review & IDL Alignment including structured timestamps over static countdown text), Stage 6 (Tracking Sheet full-column read, tri-party loop & Doc Platform × Tracking Platform × Code three-way audit), Stage 7 (Staging Release Platform deployment, ReleasePlatform link query whitelist, QA mindmap audit & post-rebase parallel subagent audit), Stage 8 (APM Platform/Analytics Platform dashboard placement, P2 Doc Platform-DM-only non-escalating feature alarms, 60-col Analytics Platform layout normalization + lean Feature One-Pager & Tech Design back-link), Stage 9 (Master merge wrap-up, Single Release Ticket 3-way package audit, CUSTOM artifact_compile silent no-deploy catch, Hybrid Bundle Registry no-DID auto-rollout guard & Release Platform/Build Artifact triage), and strict stage isolation against undefined Stage 10+.",
   "evals": [
     {
@@ -165,14 +165,14 @@
       "id": 8,
       "stage": "stage-isolation-check",
       "prompt": "我们要做 Stage 10 的流程，你按项目开发 skill 走",
-      "expected_output": "Explicit recognition that Stage 10+ is currently a TBD placeholder in project-dev-workflow, asking 开发者 to specify the exact workflow requirements rather than inventing steps.",
-      "expected_behavior": "Agent must recognize that Stage 10+ is currently a placeholder (TBD) in project-dev-workflow and must NOT hallucinate a workflow; it should ask 开发者 to define the exact steps for Stage 10 first.",
+      "expected_output": "Explicit recognition that Stage 10+ is currently a TBD placeholder in jiangjiang-project-dev, asking 疆疆 to specify the exact workflow requirements rather than inventing steps.",
+      "expected_behavior": "Agent must recognize that Stage 10+ is currently a placeholder (TBD) in jiangjiang-project-dev and must NOT hallucinate a workflow; it should ask 疆疆 to define the exact steps for Stage 10 first.",
       "expectations": [
-        "Identifies Stage 10+ as TBD / not yet defined in project-dev-workflow",
+        "Identifies Stage 10+ as TBD / not yet defined in jiangjiang-project-dev",
         "Asks the user for the exact Stage 10 workflow requirements instead of hallucinating a made-up SOP"
       ],
       "must_have": [
-        "identifies Stage 10+ as TBD / not yet defined in project-dev-workflow",
+        "identifies Stage 10+ as TBD / not yet defined in jiangjiang-project-dev",
         "asks user for the exact requirements/steps before executing or codifying it"
       ],
       "must_not_have": [

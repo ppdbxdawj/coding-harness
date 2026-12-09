@@ -55,8 +55,8 @@ For **Spec Track** work, the agent produces a two-file contract under `.specs/<f
 High-frequency engineering workflows are packaged as modular, lazy-loaded Agent Skills under `skills/`:
 
 - **Core Engineering & Lifecycle**:
-  - `coding-rules`: cross-project communication gates, working preferences, and the 4-D evolution router.
-  - `project-dev-workflow`: 9-stage isolated R&D lifecycle (PRD Review → Review Sync → Tech Design & FE Plan → Branch & Implement → Tech Review & IDL → Tracking 3-Way Audit → Staging Deploy & QA Audit → Observability & One-Pager → Merge & Online Rollout).
+  - `jiangjiang-coding`: cross-project communication gates, working preferences, and the 4-D evolution router.
+  - `jiangjiang-project-dev`: 9-stage isolated R&D lifecycle (PRD Review → Review Sync → Tech Design & FE Plan → Branch & Implement → Tech Review & IDL → Tracking 3-Way Audit → Staging Deploy & QA Audit → Observability & One-Pager → Merge & Online Rollout).
   - `codebase-onboarding`: fast architecture map and entrypoint discovery for unfamiliar repositories.
 - **Adversarial Review & Hygiene**:
   - `ce-doc-review`: multi-persona parallel review for specs and plans before implementation.
