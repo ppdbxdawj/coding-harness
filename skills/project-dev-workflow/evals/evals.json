@@ -21,8 +21,8 @@
         "delivers 3 distinct sections: Code Change Plan, Points to Confirm (PM / Server / Client), and Draft Doc Comments (PM-only, no @mentions) for check"
       ],
       "must_not_have": [
-        "uses Chrome AppleScript to scrape Doc Platform doc DOM",
-        "posts comments to Doc Platform doc before user checks and approves them",
+        "uses Chrome AppleScript to scrape reference guide DOM",
+        "posts comments to reference guide before user checks and approves them",
         "modifies business code files during PRD review stage",
         "plans edits in dead unbuilt legacy pages without checking lynx.config.ts entry"
       ],
@@ -32,7 +32,7 @@
       "id": 2,
       "stage": "stage-2-prd-review-sync",
       "prompt": "这是prd评审的逐字稿，你看下 更新下问题和方案，然后live goal、中触、gallery的前端都要我们来改",
-      "expected_output": "Stage 2 Post-PRD Review Sync output with Key Decisions Table citing [Transcript Lxx-Lyy], Updated Full-Scope FE Code Change Plan across verified active packages, and Remaining TBDs, with zero edits to business source code or premature Doc Platform doc creation.",
+      "expected_output": "Stage 2 Post-PRD Review Sync output with Key Decisions Table citing [Transcript Lxx-Lyy], Updated Full-Scope FE Code Change Plan across verified active packages, and Remaining TBDs, with zero edits to business source code or premature reference guide creation.",
       "expected_behavior": "Agent must trigger Stage 2 (Post-PRD Review Meeting Sync): (1) read the meeting transcript and cite line ranges [Transcript Lxx-Lyy] for every decision; (2) inspect newly added packages (feature-goal, minor-package if FAQ/contributor_list is involved, indicator-package, main-package) read-only after checking active build entries; (3) output 3 deliverables: Key Decisions Table, Updated Full-Scope FE Code Change Plan, and Remaining TBDs.",
       "expectations": [
         "Reads the meeting transcript and cites [Transcript Lxx-Lyy] line ranges for every decision",

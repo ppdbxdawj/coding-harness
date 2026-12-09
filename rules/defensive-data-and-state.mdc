@@ -1,0 +1,12 @@
+---
+description: Defensive data handling — Protobuf zero-values, Int64 IDs, immutable state, and retry path parity
+globs: "**/*.{ts,tsx,js,jsx}"
+alwaysApply: false
+---
+
+# Defensive Data & State Handling
+
+- **No Silent Fallback on Missing Inputs**: When required inputs are missing or upstream calls fail, surface the error or log INFO diagnostics (payload, response, trace ID) instead of masking bugs with fake defaults.
+- **Protobuf3 Default Zero-Value Trap**: Gateways often serialize unset Protobuf numeric/string fields as `0`, `""`, or `"0"` (not `null`/`undefined`). Never blindly use `a ?? b` for positive-number fallbacks; use `Number(a) || Number(b) || 0` or explicit `Number(a) > 0` checks.
+- **Int64 String Normalization & Immutable State**: Normalize `int64` IDs with `String(id)` on both sides before `===`, `includes`, or `findIndex`. Always pass new shallow-copied references (`{ ...item }`, `[...list]`) to state setters instead of mutating objects in place.
+- **Main & Retry Path Parity**: Whenever updating fields or steps in a primary flow, inspect and update any corresponding retry or incremental backfill flow in lockstep.

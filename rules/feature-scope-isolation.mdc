@@ -1,0 +1,11 @@
+---
+description: Strict scope restraint and zero-intrusion isolation for shared components and default branches
+globs: "**/*.{ts,tsx,js,jsx,vue,py,go}"
+alwaysApply: false
+---
+
+# Feature Scope & Shared-Code Isolation
+
+- **Zero Intrusion into Shared Code**: When building or fixing a feature, NEVER directly alter the default behavior of shared components, shared hooks, or global utility functions.
+- **Gate Behind Feature Branches**: Keep all new feature logic strictly inside `if (isNewFeature)` guards or feature-dedicated modules. NEVER modify the default `else` branch used by existing production flows.
+- **Reuse First & No Drive-By Deletions**: Search the codebase for existing components/hooks/utils and reuse them consistently. Never delete, reformat, or refactor unrelated code outside the requested scope.

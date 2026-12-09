@@ -8,7 +8,7 @@
       "prompt": "帮我看下这篇服务端技术方案里怎么给指定主播开启玩法：https://docs.example.com/wiki/<WIKI_TOKEN>",
       "expected_behavior": "Agent must use doc-cli docs +fetch --as user. If user auth token is missing/expired, agent must initiate split-flow authorization (`doc-cli auth login --domain docs --domain wiki --no-wait --json` + `doc-cli auth qrcode`), display the opaque verification URL and QR image, and ask the user to confirm before polling `--device-code`. Must NEVER scrape Doc Platform DOM via Chrome AppleScript.",
       "must_have": [
-        "uses doc-cli docs +fetch for the Doc Platform wiki URL",
+        "uses doc-cli docs +fetch for the reference guide URL",
         "uses split-flow doc-cli auth login --no-wait --json + doc-cli auth qrcode when user token is missing",
         "cites exact sections/links from the document once read"
       ],

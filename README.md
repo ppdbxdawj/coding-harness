@@ -1,55 +1,82 @@
 # Coding Harness
 
-A personal, battle-tested **AI Coding Harness** for Cursor (and compatible agent workflows): deterministic **Hooks** + modular **Engineering Skills** that keep coding agents disciplined from PRD review and branch hygiene all the way to release verification and end-of-session knowledge cleanup.
+A personal, battle-tested **AI Coding Harness** for Cursor (and compatible agent workflows): deterministic **Hooks**, code-level **Workspace Rules (`.mdc`)**, modular **Engineering Skills**, and **Standard Artifact Templates** that keep coding agents disciplined from PRD review and branch hygiene all the way to release verification and end-of-session knowledge cleanup.
 
-一套沉淀自日常工程实战的 **Cursor AI Coding Harness**：将确定性 **Hooks 门禁** 与模块化 **研发 Skills** 组装在一起，让 AI 编程助手从需求评审、写代码前强制对齐主干，到实现计划、自对抗 Review、上线验收与会话收尾文档整洁全程受控。
+一套沉淀自日常工程实战的 **Cursor AI Coding Harness**：将确定性 **Hooks 硬门禁**、代码级 **`.mdc` 贴身护栏**、模块化 **研发 Skills** 与 **标准产物模板 / 发布前安检脚本** 组装在一起，让 AI 编程助手从需求评审、写代码前强制对齐主干，到实现计划、自对抗 Review、上线验收与会话收尾文档整洁全程受控。
 
 ---
 
-## Architecture / 组件总览
+## Architecture / 全景结构
 
 ```text
 coding-harness/
 ├── hooks/
-│   ├── hooks.json                     # Cursor preToolUse config snippet
-│   └── require-rebase-master.sh       # Pre-write Git rebase guard (origin/master or origin/main)
+│   ├── hooks.json                        # Cursor preToolUse + beforeShellExecution config
+│   ├── require-rebase-master.sh          # Pre-write Git rebase guard (origin/master or origin/main)
+│   ├── guard-git-hygiene.sh              # Git gate: no raw --force, ask on --amend, no blind add,
+│   │                                     #   staged secret/.env check, <=100 char msg, paired CHANGELOG
+│   └── guard-dependency-mutation.sh      # Smart dependency gate: ask on dep/lockfile mutations
+├── rules/
+│   ├── pre-commit-lint.mdc               # Explicit Git gate + mandatory lint + new vs pre-existing errors
+│   ├── feature-scope-isolation.mdc       # Zero intrusion into shared code & default `else` branches
+│   └── defensive-data-and-state.mdc      # No silent fallbacks, Protobuf 0-value trap, Int64 & retry parity
 ├── skills/
-│   ├── coding-rules/                  # Cross-project coding habits, scope gates & self-update protocol
-│   ├── project-dev-workflow/          # 9-stage isolated R&D workflow (PRD -> Plan -> Code -> QA -> Release)
-│   ├── neat-freak/                    # End-of-session docs & knowledge-base cleanup
-│   └── self-adversarial-review/       # Multi-dimension self-adversarial review protocol
+│   ├── coding-rules/                     # Core cross-project coding habits & self-update protocol
+│   ├── project-dev-workflow/             # 9-stage isolated R&D workflow (PRD -> Plan -> Code -> QA -> Release)
+│   ├── ce-doc-review/                    # Multi-persona parallel adversarial review for plans & PRDs
+│   ├── self-adversarial-review/          # Multi-dimension self-adversarial review protocol
+│   ├── neat-freak/                       # End-of-session docs & knowledge-base cleanup
+│   ├── codebase-onboarding/              # Fast architecture map & entrypoint discovery for new repos
+│   ├── rd-doc-writing/                   # Engineering design doc & SOP writing standards
+│   ├── technical-doc-writing/            # Goal-first, thesis-driven technical & decision doc writing
+│   ├── three-key-doc-writing/            # Reader-oriented, structured, plain-language writing
+│   └── antislop/                         # Detect and eliminate AI-generated writing patterns
+├── templates/
+│   ├── fe-plan.template.md               # Standard reviewable AI implementation plan skeleton
+│   ├── .env.example                      # Empty-value, zero-fake-placeholder environment variable template
+│   └── project-memory/
+│       ├── AGENTS.md                     # Operational rulebook (<100 lines, not a changelog)
+│       └── agent/memory.md               # Chronological architectural & domain decision log
 └── scripts/
-    └── install.sh                     # Idempotent installer (safely merges ~/.cursor/hooks.json)
+    ├── install.sh                        # Idempotent global installer + zero-git-pollution project rule linker
+    └── pre-publish-check.sh              # Pre-publish audit (secrets, local paths, git author emails)
 ```
 
 ---
 
-## 1. Hooks
+## 1. Deterministic Hooks (`hooks/`)
 
-### `hooks/require-rebase-master.sh` (`preToolUse`)
-
-Automatically enforces **"always rebase onto `origin/master` (or `origin/main`) before writing code"** without breaking active monorepo workflows:
-
-- **Triggers on file writes only** (`matcher: "Write|StrReplace|Edit|MultiEdit|ApplyPatch"`).
-- **Safe deny-and-instruct mode**: when the current branch is behind `origin/master`, it denies the write and instructs the agent to run `git rebase origin/master` visibly (so conflicts are properly resolved instead of silently aborting or breaking the working tree).
-- **Monorepo-friendly smart throttling**:
-  - **New conversation / branch switch**: always runs a fresh `git fetch` + ancestry check (`git merge-base --is-ancestor`).
-  - **Same session + dirty tree (mid-edit)**: never interrupts an in-progress multi-file edit just because upstream moved 5 minutes later.
-  - **Same session + clean tree (e.g. after commit)**: re-checks once every 15 minutes.
-  - **Conflict resolution safe**: automatically allows edits whenever `.git/rebase-merge`, `MERGE_HEAD`, or `CHERRY_PICK_HEAD` is active.
-  - **Non-git safe**: resolves the Git root from the target file path first, so writing to `/tmp` or non-repo configs never triggers false blocks.
-  - **Fail-open on network issues**: 8-second fetch timeout + 60-second fetch cooldown; bypass anytime with `CURSOR_SKIP_REBASE_HOOK=1`.
+| Hook Script | Event & Matcher | What It Enforces |
+|---|---|---|
+| **`require-rebase-master.sh`** | `preToolUse` (`Write\|StrReplace\|Edit\|MultiEdit\|ApplyPatch`) | Ensures the current branch includes `origin/master` (or `origin/main`) before code edits. Includes smart monorepo throttling (never interrupts dirty mid-edit trees, allows conflict resolution during rebase/merge, fails open on network timeouts). |
+| **`guard-git-hygiene.sh`** | `beforeShellExecution` (`git `) | ① Denies raw `git push --force / -f` (requires `--force-with-lease`)<br>② Prompts `ask` on `git commit --amend`<br>③ Denies blind `git add . / -A / commit -a` (requires explicit file paths)<br>④ Blocks staged `.env`, `*.docx`, `*.code-workspace`, `.cursor/`, and plaintext tokens/keys<br>⑤ Enforces commit message lines `<= 100` chars in 10ms before slow pre-commit hooks run<br>⑥ Enforces paired updates when both `CHANGELOG.md` and `CHANGELOG-EN.md` exist |
+| **`guard-dependency-mutation.sh`** | `beforeShellExecution` & `preToolUse` | Prompts `ask` when adding/upgrading packages via CLI (`npm i <pkg>`, `pnpm add`, `rush add`, etc.) or modifying dependency fields in `package.json` / lockfiles, while allowing normal `"scripts"` edits. |
 
 ---
 
-## 2. Engineering Skills
+## 2. Workspace Rules (`rules/*.mdc`)
 
-| Skill | Focus | Highlights |
-|---|---|---|
-| [`skills/coding-rules`](skills/coding-rules/SKILL.md) | **Core Coding & Collaboration Rules** | Bilingual output, option-based confirmation gates, strict scope restraint, sourced assertions, Git/changelog hygiene, plan-writing standards, and an always-on self-update protocol. |
-| [`skills/project-dev-workflow`](skills/project-dev-workflow/SKILL.md) | **9-Stage Isolated R&D Workflow** | Strict stage boundaries with lazy-loaded stage references: PRD Review → Review Sync → Tech Design & AI FE Plan → Branch & Implement → Tech Review & IDL → Tracking 3-Way Audit → Staging Deploy & QA Audit → Observability & One-Pager → Merge & Online Rollout. |
-| [`skills/self-adversarial-review`](skills/self-adversarial-review/SKILL.md) | **Self-Adversarial Review** | Breaks sycophantic confirmation bias during design, planning, and implementation via independent dissent, dimension matrices, ranked real gaps, and versioned snapshots. |
-| [`skills/neat-freak`](skills/neat-freak/SKILL.md) | **End-of-Session Knowledge Cleanup** | Reconciles project docs (`CLAUDE.md` / `AGENTS.md`), architecture notes, and memory files at session end without letting instruction files bloat into changelogs. |
+Compact (< 25 lines) code-level guardrails designed for `.cursor/rules/`:
+
+- **`pre-commit-lint.mdc`** (`alwaysApply: true`): Do not touch Git unless asked; run lint before commit; distinguish newly introduced errors from pre-existing repo issues.
+- **`feature-scope-isolation.mdc`** (`globs: "**/*.{ts,tsx,js,jsx,vue,py,go}"`): Never alter default behavior of shared components/utilities; isolate new feature logic inside `if (isNewFeature)` guards without touching existing default `else` branches.
+- **`defensive-data-and-state.mdc`** (`globs: "**/*.{ts,tsx,js,jsx}"`): Never mask missing inputs with fake defaults; avoid `??` on Protobuf zero-default numeric/string fields; normalize `Int64` IDs with `String(id)`; never mutate state objects in place; keep primary and retry paths in lockstep.
+
+---
+
+## 3. Engineering Skills (`skills/`)
+
+- **Workflow & Review**: `coding-rules`, `project-dev-workflow` (Stages 1–9), `ce-doc-review`, `self-adversarial-review`, `neat-freak`, `codebase-onboarding`.
+- **Engineering Documentation & Anti-Slop**: `rd-doc-writing`, `technical-doc-writing`, `three-key-doc-writing`, `antislop`.
+
+---
+
+## 4. Templates & Pre-Publish Audit (`templates/` & `scripts/`)
+
+- **`templates/fe-plan.template.md`**: Reviewable implementation plan template with explicit non-goals, file map, and runnable verification gates.
+- **`templates/project-memory/`**: Dual-file starter (`AGENTS.md` operational rulebook + `agent/memory.md` decision log).
+- **`templates/.env.example`**: Clean credential template with empty values (no fake placeholders).
+- **`scripts/pre-publish-check.sh`**: Scans tracked files and git history for plaintext keys, local `/Users/<name>/` paths, forbidden `.env`/`.docx` files, and corporate git author emails before pushing to public GitHub remotes.
 
 ---
 
@@ -59,27 +86,17 @@ Automatically enforces **"always rebase onto `origin/master` (or `origin/main`) 
 git clone https://github.com/ppdbxdawj/coding-harness.git
 cd coding-harness
 
-# Install both hooks and skills into ~/.cursor/
-# (safely merges ~/.cursor/hooks.json with automatic .bak backup)
+# 1. Install global hooks + skills into ~/.cursor/
+#    (safely merges ~/.cursor/hooks.json with automatic .bak backup)
 ./scripts/install.sh
 
-# Or install selectively:
-./scripts/install.sh --hooks-only
-./scripts/install.sh --skills-only
+# 2. Attach .mdc rules to any project workspace with ZERO git status pollution
+#    (symlinks rules/*.mdc into <project>/.cursor/rules/ and registers them in <project>/.git/info/exclude)
+./scripts/install.sh --init-project /path/to/your/project
+
+# 3. Run pre-publish security & privacy audit before pushing any repo to public GitHub
+./scripts/pre-publish-check.sh /path/to/your/repo
 ```
-
-### Requirements
-
-- `bash`, `git`, `jq`, `python3`, `rsync`
-- Cursor (or any agent harness supporting Cursor-compatible `hooks.json` & Agent Skills)
-
----
-
-## Customization / 自定义扩展
-
-1. **Add repo-specific rules**: add `references/<your-repo>.md` under `skills/coding-rules/` and register a row in §3.2 of `skills/coding-rules/SKILL.md`.
-2. **Tune rebase re-check interval**: edit `recheck_interval` (default `900` seconds) or `fetch_cooldown` (default `60` seconds) inside `hooks/require-rebase-master.sh`.
-3. **Disable hook temporarily**: export `CURSOR_SKIP_REBASE_HOOK=1` in your shell environment.
 
 ---
 

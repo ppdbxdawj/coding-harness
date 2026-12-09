@@ -1,0 +1,10 @@
+---
+description: Git execution gate and pre-commit lint verification
+alwaysApply: true
+---
+
+# Pre-Commit Lint & Git Gate
+
+- **Explicit Git Gate**: Do NOT run `git commit`, `git push`, or `git rebase` unless the user explicitly asks. Stop at "code updated + lint passed".
+- **Mandatory Lint Before Commit**: Before any commit or push, run the project's lint command (`rushx lint`, `npm run lint`, etc.) and fix all newly introduced errors.
+- **Separate New vs. Pre-Existing Errors**: If `typecheck` or `build` surfaces pre-existing errors in unrelated packages, report them honestly with file paths. Never mutate unrelated packages or lockfiles just to silence pre-existing repo issues.

@@ -6,6 +6,23 @@
         "command": "./hooks/require-rebase-master.sh",
         "matcher": "Write|StrReplace|Edit|MultiEdit|ApplyPatch",
         "timeout": 15
+      },
+      {
+        "command": "./hooks/guard-dependency-mutation.sh",
+        "matcher": "Write|StrReplace|Edit|MultiEdit|ApplyPatch",
+        "timeout": 10
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "./hooks/guard-git-hygiene.sh",
+        "matcher": "git ",
+        "timeout": 10
+      },
+      {
+        "command": "./hooks/guard-dependency-mutation.sh",
+        "matcher": "npm |pnpm |yarn |bun |rush |pip|poetry |cargo |go get ",
+        "timeout": 10
       }
     ]
   }
