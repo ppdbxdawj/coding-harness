@@ -1,100 +1,107 @@
 # Coding Harness
 
-A personal, battle-tested **AI Coding Harness** for Cursor (and compatible agent workflows): deterministic **Hooks**, code-level **Workspace Rules (`.mdc`)**, modular **Engineering Skills**, and **Standard Artifact Templates** that keep coding agents disciplined from PRD review and branch hygiene all the way to release verification and end-of-session knowledge cleanup.
+A personal, battle-tested **5+1 Layer AI Coding Harness** for Cursor (and compatible agent workflows): **L0 Complexity Tiering**, **Context Engineering (`.mdc` + local snapshots)**, **Spec-Driven Development (`spec-kit` + Stop-Points)**, **Modular Engineering Skills**, **Pragmatic Agent Orchestration (`Fresh Reviewer` + Git Worktrees)**, **Autonomous Verification Gates (`verify-gate.sh`)**, and a **4-Dimensional Evolution Router**.
 
-一套沉淀自日常工程实战的 **Cursor AI Coding Harness**：将确定性 **Hooks 硬门禁**、代码级 **`.mdc` 贴身护栏**、模块化 **研发 Skills** 与 **标准产物模板 / 发布前安检脚本** 组装在一起，让 AI 编程助手从需求评审、写代码前强制对齐主干，到实现计划、自对抗 Review、上线验收与会话收尾文档整洁全程受控。
+一套沉淀自日常工程实战的 **5+1 层 Cursor AI Coding Harness**：人主要负责**业务目标、关键技术决策和风险控制**，Agent 负责**具体执行与可验证交付**。详见完整架构设计文档 👉 **[`ARCHITECTURE.md`](ARCHITECTURE.md)**。
 
 ---
 
-## Architecture / 全景结构
+## Architecture / 5+1 层全景结构
 
 ```text
 coding-harness/
-├── hooks/
-│   ├── hooks.json                        # Cursor preToolUse + beforeShellExecution config
-│   ├── require-rebase-master.sh          # Pre-write Git rebase guard (origin/master or origin/main)
-│   ├── guard-git-hygiene.sh              # Git gate: no raw --force, ask on --amend, no blind add,
-│   │                                     #   staged secret/.env check, <=100 char msg, paired CHANGELOG
-│   └── guard-dependency-mutation.sh      # Smart dependency gate: ask on dep/lockfile mutations
-├── rules/
-│   ├── pre-commit-lint.mdc               # Explicit Git gate + mandatory lint + new vs pre-existing errors
-│   ├── feature-scope-isolation.mdc       # Zero intrusion into shared code & default `else` branches
-│   └── defensive-data-and-state.mdc      # No silent fallbacks, Protobuf 0-value trap, Int64 & retry parity
-├── skills/
-│   ├── coding-rules/                     # Core cross-project coding habits & self-update protocol
-│   ├── project-dev-workflow/             # 9-stage isolated R&D workflow (PRD -> Plan -> Code -> QA -> Release)
-│   ├── ce-doc-review/                    # Multi-persona parallel adversarial review for plans & PRDs
-│   ├── self-adversarial-review/          # Multi-dimension self-adversarial review protocol
-│   ├── neat-freak/                       # End-of-session docs & knowledge-base cleanup
-│   ├── codebase-onboarding/              # Fast architecture map & entrypoint discovery for new repos
-│   ├── rd-doc-writing/                   # Engineering design doc & SOP writing standards
-│   ├── technical-doc-writing/            # Goal-first, thesis-driven technical & decision doc writing
-│   ├── three-key-doc-writing/            # Reader-oriented, structured, plain-language writing
-│   └── antislop/                         # Detect and eliminate AI-generated writing patterns
-├── templates/
-│   ├── fe-plan.template.md               # Standard reviewable AI implementation plan skeleton
-│   ├── .env.example                      # Empty-value, zero-fake-placeholder environment variable template
+├── ARCHITECTURE.md                      # 5+1 Layer methodology, L0 tiering, Stop-Points & 4-D evolution
+├── README.md                            # Quick reference & installation guide
+├── hooks/                               # [L5 Execution Constraints] Deterministic pre-write & git gates
+│   ├── hooks.json                       #   Cursor preToolUse + beforeShellExecution config
+│   ├── require-rebase-master.sh         #   Pre-write Git rebase guard (origin/master or origin/main)
+│   ├── guard-git-hygiene.sh             #   Git gate: no raw --force, ask on --amend, no blind add,
+│   │                                    #     staged secret/.env check, <=100 char msg, paired CHANGELOG
+│   └── guard-dependency-mutation.sh     #   Smart dependency gate: ask on dep/lockfile mutations
+├── rules/                               # [L1 Context Engineering] File-scoped code guardrails (.mdc)
+│   ├── pre-commit-lint.mdc              #   Explicit Git gate + mandatory lint + new vs pre-existing errors
+│   ├── feature-scope-isolation.mdc      #   Zero intrusion into shared code & default `else` branches
+│   └── defensive-data-and-state.mdc     #   No silent fallbacks, Protobuf 0-value trap, Int64 & retry parity
+├── templates/                           # [L1 & L2 Spec-Driven Dev] Contracts, Stop-Points & Memory
+│   ├── spec-kit/                        #   OpenSpec + Stop-Points two-file contract
+│   │   ├── 01-spec-and-stops.md         #     Context snapshot manifest + Stop-Points table + ACs
+│   │   └── 02-plan-and-tasks.md         #     Allowed/Forbidden file scope + atomic tasks + Proof Pack
+│   ├── fe-plan.template.md              #   Single-file lightweight implementation plan template
+│   ├── .env.example                     #   Empty-value, zero-fake-placeholder env template
 │   └── project-memory/
-│       ├── AGENTS.md                     # Operational rulebook (<100 lines, not a changelog)
-│       └── agent/memory.md               # Chronological architectural & domain decision log
-└── scripts/
-    ├── install.sh                        # Idempotent global installer + zero-git-pollution project rule linker
-    └── pre-publish-check.sh              # Pre-publish audit (secrets, local paths, git author emails)
+│       ├── AGENTS.md                    #   Operational rulebook (<100 lines) + Sandbox/Mock smoke recipe
+│       └── agent/memory.md              #   Chronological architectural & domain decision log
+├── orchestration/                       # [L4 Agent Orchestration] 1 Primary + 2 Specialized Subagents
+│   └── fresh-reviewer-playbook.md       #   Zero-context Fresh Reviewer prompt & Parallel Explorer rules
+├── skills/                              # [L3 Skills & Tools + Evolution] 10 modular Agent Skills
+│   ├── coding-rules/                    #   Core habits, L0 tiering, Stop-Points & 4-D evolution router
+│   ├── project-dev-workflow/            #   9-stage isolated R&D workflow (PRD -> Plan -> Code -> Release)
+│   ├── ce-doc-review/                   #   Multi-persona parallel adversarial review for plans & PRDs
+│   ├── self-adversarial-review/         #   Multi-dimension self-adversarial review protocol
+│   ├── neat-freak/                      #   End-of-session docs & 4-D root-cause cleanup
+│   ├── codebase-onboarding/             #   Fast architecture map & entrypoint discovery
+│   ├── rd-doc-writing/                  #   Engineering design doc & SOP writing standards
+│   ├── technical-doc-writing/           #   Goal-first, thesis-driven technical & decision doc writing
+│   ├── three-key-doc-writing/           #   Reader-oriented, structured, plain-language writing
+│   └── antislop/                        #   Detect and eliminate AI-generated writing patterns
+└── scripts/                             # [L4 & L5 Automation & Quality Gates]
+    ├── install.sh                       #   Idempotent global installer + zero-git-pollution rule linker
+    ├── verify-gate.sh                   #   Autonomous verification loop (Spec scope drift + pkg lint/test)
+    ├── worktree-task.sh                 #   Git Worktree isolation manager with auto .mdc linking
+    └── pre-publish-check.sh             #   Pre-publish security & privacy audit
 ```
 
 ---
 
-## 1. Deterministic Hooks (`hooks/`)
+## Key Design Highlights / 核心设计亮点
 
-| Hook Script | Event & Matcher | What It Enforces |
-|---|---|---|
-| **`require-rebase-master.sh`** | `preToolUse` (`Write\|StrReplace\|Edit\|MultiEdit\|ApplyPatch`) | Ensures the current branch includes `origin/master` (or `origin/main`) before code edits. Includes smart monorepo throttling (never interrupts dirty mid-edit trees, allows conflict resolution during rebase/merge, fails open on network timeouts). |
-| **`guard-git-hygiene.sh`** | `beforeShellExecution` (`git `) | ① Denies raw `git push --force / -f` (requires `--force-with-lease`)<br>② Prompts `ask` on `git commit --amend`<br>③ Denies blind `git add . / -A / commit -a` (requires explicit file paths)<br>④ Blocks staged `.env`, `*.docx`, `*.code-workspace`, `.cursor/`, and plaintext tokens/keys<br>⑤ Enforces commit message lines `<= 100` chars in 10ms before slow pre-commit hooks run<br>⑥ Enforces paired updates when both `CHANGELOG.md` and `CHANGELOG-EN.md` exist |
-| **`guard-dependency-mutation.sh`** | `beforeShellExecution` & `preToolUse` | Prompts `ask` when adding/upgrading packages via CLI (`npm i <pkg>`, `pnpm add`, `rush add`, etc.) or modifying dependency fields in `package.json` / lockfiles, while allowing normal `"scripts"` edits. |
+### 0. L0 Complexity Tiering (`Fast Track` vs. `Spec Track`)
+- **⚡ Fast Track (`<= 2` files, clear bug/tweak)**: skips heavyweight specs and multi-agent handoffs; runs `.mdc` guardrails ➡️ direct edit ➡️ `scripts/verify-gate.sh`.
+- **🏗️ Spec Track (cross-package feature, schema change, architectural trade-offs)**: runs the full `spec-kit` contract ➡️ human Stop-Point sign-off ➡️ implementation ➡️ zero-context `Fresh Reviewer` ➡️ Runtime Proof Pack.
 
----
+### 1. Stop-Points Protocol (`templates/spec-kit/01-spec-and-stops.md`)
+- Never interrupt the human for facts discoverable from source code, IDL, or docs.
+- Only stop for: **(1) business/architectural forks**, **(2) external write operations** (comments, messages, remote config mutations), or **(3) irreversible overrides**.
+- Answered decisions are persisted in the Spec and reused across all stages.
 
-## 2. Workspace Rules (`rules/*.mdc`)
+### 2. Lossless Orchestration (`orchestration/fresh-reviewer-playbook.md`)
+- Keeps `Planner ➡️ Developer` in the **same primary session** to eliminate lossy markdown handoffs.
+- Spawns isolated subagents only where fresh context helps: **`Parallel Explorer`** (broad read-only search) and **`Fresh Reviewer`** (post-coding zero-history adversarial audit fed only `Spec + Plan + git diff + Rules`).
+- Isolates concurrent tasks on disk via `scripts/worktree-task.sh`.
 
-Compact (< 25 lines) code-level guardrails designed for `.cursor/rules/`:
+### 3. Autonomous Verification & Runtime Payload Proof (`scripts/verify-gate.sh`)
+- Checks `git diff` against `Allowed Files to Modify` & `Forbidden Shared Paths` in `02-plan-and-tasks.md`.
+- Automatically runs package-level `doctor / lint / typecheck / test` across modified packages.
+- Enforces **"A rendered page is not proof"**: staging/release verification requires actual loaded bundle versions, request headers, and runtime tracking/log payloads.
 
-- **`pre-commit-lint.mdc`** (`alwaysApply: true`): Do not touch Git unless asked; run lint before commit; distinguish newly introduced errors from pre-existing repo issues.
-- **`feature-scope-isolation.mdc`** (`globs: "**/*.{ts,tsx,js,jsx,vue,py,go}"`): Never alter default behavior of shared components/utilities; isolate new feature logic inside `if (isNewFeature)` guards without touching existing default `else` branches.
-- **`defensive-data-and-state.mdc`** (`globs: "**/*.{ts,tsx,js,jsx}"`): Never mask missing inputs with fake defaults; avoid `??` on Protobuf zero-default numeric/string fields; normalize `Int64` IDs with `String(id)`; never mutate state objects in place; keep primary and retry paths in lockstep.
-
----
-
-## 3. Engineering Skills (`skills/`)
-
-- **Workflow & Review**: `coding-rules`, `project-dev-workflow` (Stages 1–9), `ce-doc-review`, `self-adversarial-review`, `neat-freak`, `codebase-onboarding`.
-- **Engineering Documentation & Anti-Slop**: `rd-doc-writing`, `technical-doc-writing`, `three-key-doc-writing`, `antislop`.
-
----
-
-## 4. Templates & Pre-Publish Audit (`templates/` & `scripts/`)
-
-- **`templates/fe-plan.template.md`**: Reviewable implementation plan template with explicit non-goals, file map, and runnable verification gates.
-- **`templates/project-memory/`**: Dual-file starter (`AGENTS.md` operational rulebook + `agent/memory.md` decision log).
-- **`templates/.env.example`**: Clean credential template with empty values (no fake placeholders).
-- **`scripts/pre-publish-check.sh`**: Scans tracked files and git history for plaintext keys, local `/Users/<name>/` paths, forbidden `.env`/`.docx` files, and corporate git author emails before pushing to public GitHub remotes.
+### 4. The 4-Dimensional Evolution Router
+When the agent makes a mistake, route the fix by root cause instead of bloating prompts:
+1. **Missing Domain Knowledge** ➡️ `AGENTS.md` / `agent/memory.md`
+2. **Missing Tooling** ➡️ `scripts/` / CLI wrapper / `skills/`
+3. **Missing Execution Constraint (LLM ignored a rule)** ➡️ `hooks/*.sh` / `rules/*.mdc`
+4. **Missing Verification Gate (bug slipped through)** ➡️ unit test / `scripts/verify-gate.sh`
 
 ---
 
-## Quick Install / 一键安装
+## Quick Usage / 快速上手
 
 ```bash
 git clone https://github.com/ppdbxdawj/coding-harness.git
 cd coding-harness
 
 # 1. Install global hooks + skills into ~/.cursor/
-#    (safely merges ~/.cursor/hooks.json with automatic .bak backup)
 ./scripts/install.sh
 
-# 2. Attach .mdc rules to any project workspace with ZERO git status pollution
-#    (symlinks rules/*.mdc into <project>/.cursor/rules/ and registers them in <project>/.git/info/exclude)
+# 2. Link .mdc rules into a project with ZERO git status pollution (.git/info/exclude)
 ./scripts/install.sh --init-project /path/to/your/project
 
-# 3. Run pre-publish security & privacy audit before pushing any repo to public GitHub
+# 3. Create an isolated Git Worktree for a parallel feature (auto-links .mdc rules)
+./scripts/worktree-task.sh create feat/my-feature
+
+# 4. Run autonomous Spec-scope + package lint/typecheck/test gate before claiming done
+./scripts/verify-gate.sh --repo /path/to/your/project --plan .specs/my-feature/02-plan-and-tasks.md
+
+# 5. Audit any repo before pushing to public GitHub
 ./scripts/pre-publish-check.sh /path/to/your/repo
 ```
 

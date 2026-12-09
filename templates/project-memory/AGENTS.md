@@ -9,6 +9,15 @@
 - **Lint**: `...` (Mandatory before any commit)
 - **Typecheck / Test / Build**: `...`
 
+## Sandbox & Deterministic Mock Smoke Recipe
+
+> Allow agents to boot and verify UI/API changes locally without blocking on interactive SSO login or missing staging data:
+
+- **Local Mock / Auth-Bypass Boot**: `...`
+- **Smoke Route & Expected Probe**:
+  - Open `http://127.0.0.1:<port>/...`
+  - Verify actual loaded bundle version / response headers (`x-tt-env` or probe header) — *a rendered page alone is not proof of routing*.
+
 ## Architecture & Directory Map
 
 - `src/pages/` — Route entrypoints
