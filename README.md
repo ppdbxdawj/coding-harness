@@ -33,9 +33,10 @@ coding-harness/
 │       └── agent/memory.md              #   Chronological architectural & domain decision log
 ├── orchestration/                       # [L4 Agent Orchestration] 1 Primary + 2 Specialized Subagents
 │   └── fresh-reviewer-playbook.md       #   Zero-context Fresh Reviewer prompt & Parallel Explorer rules
-├── skills/                              # [L3 Skills & Tools + Evolution] 10 modular Agent Skills
+├── skills/                              # [L3 Skills & Tools + Evolution] 11 modular Agent Skills
 │   ├── jiangjiang-coding/               #   Core habits, L0 tiering, Stop-Points & 4-D evolution router
 │   ├── jiangjiang-project-dev/          #   9-stage isolated R&D workflow (PRD -> Plan -> Code -> Release)
+│   ├── model-cast/                      #   Cognitive role casting & spec-bound cross-family tribunal
 │   ├── ce-doc-review/                   #   Multi-persona parallel adversarial review for plans & PRDs
 │   ├── self-adversarial-review/         #   Multi-dimension self-adversarial review protocol
 │   ├── neat-freak/                      #   End-of-session docs & 4-D root-cause cleanup
